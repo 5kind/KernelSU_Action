@@ -61,4 +61,6 @@ info "Export symbols which are used by BakaSU"
 static_symbol_export security/selinux/selinuxfs.c "ssize_t (*write_op[])(struct file *, char *, size_t) = {" "const struct file_operations sel_handle_status_ops = {"
 # security_dump_masked_av & context_struct_compute_av
 static_symbol_export security/selinux/ss/services.c "void security_dump_masked_av(struct policydb *policydb," "void context_struct_compute_av(struct policydb *policydb,"
+# inode_doinit_with_dentry & selinux_inode_setxattr
+static_symbol_export security/selinux/hooks.c "int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)" "int selinux_inode_setxattr(struct dentry *dentry, const char *name,"
 info "Custom config & patches done"
