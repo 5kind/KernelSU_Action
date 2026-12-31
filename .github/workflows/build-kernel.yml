@@ -230,6 +230,11 @@ jobs:
             bc bison build-essential ccache cpio curl device-tree-compiler flex \
             gawk git libelf-dev libssl-dev lz4 make python3 rsync unzip zip zstd \
             libncurses-dev
+          # Prebuilt ld.lld from clang toolchains links against libxml2.so.2;
+          # the runner image does not always ship it (free-disk-space's
+          # autoremove can also drop it).
+          sudo apt-get install -y --no-install-recommends libxml2 ||
+            sudo apt-get install -y --no-install-recommends libxml2t64
           mkdir -p "$WORKSPACE"
 
       - name: Cache toolchains
