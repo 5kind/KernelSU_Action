@@ -62,6 +62,8 @@ static_symbol_export() {
 info "Export symbols which are used by BakaSU"
 # write_op export & sel_handle_status_ops export
 static_symbol_export security/selinux/selinuxfs.c "ssize_t (*write_op[])(struct file *, char *, size_t) = {" "const struct file_operations sel_handle_status_ops = {"
+# sel_sidtab_hash_stats_ops export (hash stats fops hook added in BakaSU 0926c827)
+static_symbol_export security/selinux/selinuxfs.c "const struct file_operations sel_sidtab_hash_stats_ops = {"
 # security_dump_masked_av & context_struct_compute_av
 static_symbol_export security/selinux/ss/services.c "void security_dump_masked_av(struct policydb *policydb," "void context_struct_compute_av(struct policydb *policydb,"
 info "Custom config & patches done"
